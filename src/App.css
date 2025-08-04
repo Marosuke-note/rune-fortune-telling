@@ -1,38 +1,117 @@
-.App {
-  text-align: center;
+/* App.css - ラディッシュ占いアプリ専用スタイル */
+
+/* ルーン専用のフォント設定 */
+.rune-font {
+  font-family: 'Noto Sans Runic', 'Segoe UI Symbol', 'Arial Unicode MS', sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* 特別なホバーエフェクト */
+.btn-mystic:active {
+  transform: scale(0.95);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+/* スムーズなページ遷移 */
+.page-transition {
+  transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+
+/* カードのホバーエフェクト */
+.card-mystic:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 
+    0 20px 40px rgba(245, 158, 11, 0.3),
+    0 0 60px rgba(245, 158, 11, 0.2);
+}
+
+/* ルーンシンボルの追加エフェクト */
+.rune-symbol:hover {
+  transform: scale(1.1);
+  text-shadow: 
+    0 0 20px rgba(245, 158, 11, 1),
+    0 0 40px rgba(245, 158, 11, 0.8),
+    0 0 60px rgba(245, 158, 11, 0.6);
+}
+
+/* モバイル用の調整 */
+@media (max-width: 640px) {
+  .btn-mystic {
+    @apply px-4 py-3 text-base;
+  }
+  
+  .card-mystic {
+    @apply p-4;
+  }
+  
+  .rune-symbol {
+    @apply text-5xl;
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+/* 高解像度ディスプレイ用の調整 */
+@media (min-width: 1920px) {
+  .container {
+    max-width: 1400px;
+  }
 }
 
-.App-link {
-  color: #61dafb;
+/* 印刷用スタイル */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .card-mystic {
+    border: 2px solid #000 !important;
+    background: white !important;
+    box-shadow: none !important;
+  }
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* アクセシビリティ向上 */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-  to {
-    transform: rotate(360deg);
+}
+
+/* ダークモード対応（システム設定に応じて） */
+@media (prefers-color-scheme: light) {
+  /* ライトモードでも占いアプリは神秘的な雰囲気を保持 */
+  body {
+    background: linear-gradient(135deg, #374151 0%, #6b21a8 50%, #1f2937 100%);
   }
+}
+
+/* フォーカス時のアクセシビリティ */
+button:focus-visible,
+.btn-mystic:focus-visible {
+  outline: 3px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+/* 特別なアニメーション */
+@keyframes mystical-entrance {
+  0% {
+    opacity: 0;
+    transform: translateY(50px) scale(0.8);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateY(-10px) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mystical-entrance {
+  animation: mystical-entrance 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }

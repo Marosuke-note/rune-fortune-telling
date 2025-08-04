@@ -1,13 +1,144 @@
-body {
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* カスタムフォントの読み込み */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+/* ベースのリセット */
+* {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+body {
+  font-family: 'Crimson Text', Georgia, serif;
+  line-height: 1.6;
+  color: #e5e7eb;
+  background: linear-gradient(135deg, #1f2937 0%, #4c1d95 50%, #000000 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* カスタムスクロールバー */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(17, 24, 39, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+}
+
+/* カスタムユーティリティクラス */
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b, #d97706);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-purple {
+    background: linear-gradient(135deg, #a855f7, #8b5cf6, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass-effect {
+    background: rgba(17, 24, 39, 0.7);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+  }
+
+  .mystic-glow {
+    box-shadow: 
+      0 0 20px rgba(245, 158, 11, 0.3),
+      0 0 40px rgba(245, 158, 11, 0.1),
+      inset 0 0 20px rgba(245, 158, 11, 0.1);
+  }
+
+  .rune-glow {
+    text-shadow: 
+      0 0 10px rgba(245, 158, 11, 0.8),
+      0 0 20px rgba(245, 158, 11, 0.5),
+      0 0 30px rgba(245, 158, 11, 0.3);
+  }
+
+  .star-twinkle {
+    animation: twinkle 2s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+}
+
+/* コンポーネント用カスタムスタイル */
+@layer components {
+  .btn-mystic {
+    @apply px-6 py-3 rounded-lg font-semibold text-gray-100 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl;
+  }
+
+  .btn-mystic:hover {
+    box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4);
+  }
+
+  .card-mystic {
+    @apply glass-effect rounded-xl p-6 mystic-glow transform transition-all duration-500 hover:scale-105;
+  }
+
+  .rune-symbol {
+    @apply text-6xl font-bold text-gradient rune-glow font-rune select-none;
+  }
+
+  .fortune-text {
+    @apply text-lg leading-relaxed text-gray-200 font-mystic;
+  }
+}
+
+/* アニメーション用のカスタムプロパティ */
+.animate-delay-1 { animation-delay: 0.1s; }
+.animate-delay-2 { animation-delay: 0.2s; }
+.animate-delay-3 { animation-delay: 0.3s; }
+.animate-delay-4 { animation-delay: 0.4s; }
+.animate-delay-5 { animation-delay: 0.5s; }
+
+/* メディアクエリ */
+@media (max-width: 768px) {
+  .rune-symbol {
+    @apply text-4xl;
+  }
+  
+  .fortune-text {
+    @apply text-base;
+  }
+}
+
+/* 特別なエフェクト */
+.magical-sparkle {
+  position: relative;
+}
+
+.magical-sparkle::before {
+  content: '✨';
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  animation: sparkle 1.5s ease-in-out infinite;
+}
+
+.shooting-star-trail {
+  background: linear-gradient(45deg, transparent, rgba(245, 158, 11, 0.6), transparent);
+  width: 2px;
+  height: 100px;
+  position: absolute;
+  animation: shooting-star 3s linear infinite;
 }
